@@ -8,10 +8,10 @@ import { LiveTvArtwork } from './LiveTvCard';
 import { PlayerPictureInPicture } from './PlayerPictureInPicture';
 import { liveTvChannelsInCountry, type LiveTvChannel } from '@/lib/freshflix/live-tv';
 
-export function LiveTvControls({ channel, onChannelChange }: { channel: LiveTvChannel; onChannelChange?: (id: string) => void }) {
+export function LiveTvControls({ channel, onChannelChange, channels }: { channel: LiveTvChannel; onChannelChange?: (id: string) => void; channels?: LiveTvChannel[] }) {
   const [open, setOpen] = useState(false);
   const [limit, setLimit] = useState(24);
-  const countryChannels = liveTvChannelsInCountry(channel.countryCode);
+  const countryChannels = liveTvChannelsInCountry(channel.countryCode, channels);
   const currentIndex = countryChannels.findIndex(station => station.id === channel.id);
   const start = Math.max(0, currentIndex - 8);
   const trayChannels = countryChannels.slice(start, start + limit);

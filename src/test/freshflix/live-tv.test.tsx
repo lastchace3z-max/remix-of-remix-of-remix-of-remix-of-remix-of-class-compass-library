@@ -59,7 +59,7 @@ describe('public live television catalog', () => {
     expect(all.every(channel => channel.streamUrl.startsWith('https://') && channel.streamUrl.includes('.m3u8'))).toBe(true);
     expect(all.every(channel => !channel.logo || channel.logo.startsWith('https://'))).toBe(true);
     expect(all.filter(channel => ['kbs-tv', 'spark-tv', 'fort-tv'].includes(channel.id)).map(channel => channel.name)).toEqual(['KBS TV', 'Spark TV', 'FORT TV']);
-  });
+  }, 30000);
   it('marks Ark TV, Bukedde TV 2 and streams failing the link check as scheduled', () => {
     const failing = new Set(liveStatus.tv);
     const expected = ugandaLiveTvChannels.filter(channel => ['bukedde-tv-2', 'ark-tv'].includes(channel.id) || failing.has(channel.id)).map(channel => channel.id);

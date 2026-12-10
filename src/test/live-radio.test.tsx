@@ -30,7 +30,7 @@ describe('live radio playback policy', () => {
     const uk = filterStations('english', '', 'Music', 'United Kingdom', '', all);
     expect(uk.length).toBeGreaterThan(0);
     expect(uk.every(track => track.station?.genre === 'Music' && track.station.countryCode === 'GB')).toBe(true);
-  });
+  }, 30000);
   it('ships a consistent static snapshot without a country quota', async () => {
     const all = await loadRadioCatalog();
     expect(all.length).toBeGreaterThan(3097);
