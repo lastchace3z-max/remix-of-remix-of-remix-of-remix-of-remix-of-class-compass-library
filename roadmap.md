@@ -1,3 +1,9 @@
+# Homepage counters
+
+- [x] Add reference-inspired counter cards below Radio and Fresh TV heroes.
+- [x] Verify animated totals, reduced motion, phone layout, and the full test suite (584 passed, 4 skipped).
+- [ ] Confirm Fresh TV promotional totals (awaits owner answer; currently using catalog counts).
+
 # Repository import
 
 - [x] Import all repository routes, styles, bundled content, and existing external sources.

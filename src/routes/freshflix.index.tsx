@@ -11,7 +11,15 @@ import { LandscapeRow } from "@/components/freshflix/LandscapeCard";
 import { VjFilterBar } from "@/components/freshflix/HomeInfiniteGrid";
 import { LiveTvGroupShelf, LiveTvShelf } from "@/components/freshflix/LiveTvCard";
 import { LiveTvCarousel } from "@/components/freshflix/LiveTvCarousel";
-import { heroLiveTvChannels, liveTvShelfGroups } from "@/lib/freshflix/live-tv";
+import { heroLiveTvChannels, liveTvShelfGroups, liveTvCountryCounts } from "@/lib/freshflix/live-tv";
+import { PlatformStats, tvStatIcons, type PlatformStat } from '@/components/PlatformStats';
+import catalogSummary from '@/data/freshflix/catalog-summary.json';
+
+const televisionStats: readonly PlatformStat[] = [
+  { label: 'Live TV Channels', value: [...liveTvCountryCounts.values()].reduce((sum, count) => sum + count, 0), icon: tvStatIcons.channels },
+  { label: 'Countries', value: liveTvCountryCounts.size, icon: tvStatIcons.countries },
+  { label: 'Luganda Movies', value: catalogSummary.translatedTotal, icon: tvStatIcons.movies },
+];
 
 export const Route = createFileRoute("/freshflix/")({
   staticData: { sitemap: true },
@@ -75,6 +83,7 @@ function Home() {
   return (
     <div className="pb-20 pt-16">
       <LiveTvCarousel />
+      <PlatformStats name="Fresh TV" stats={televisionStats} />
       <LiveTvShelf />
       {lugandaRow && <LandscapeRow title={lugandaRow.title} items={lugandaRow.items} priority />}
       <VjFilterBar vjs={data.vjs} />

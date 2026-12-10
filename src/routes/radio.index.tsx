@@ -1,4 +1,5 @@
 import { EqualizerBars } from '@/components/music/EqualizerBars';
+import { PlatformStats, radioStats } from '@/components/PlatformStats';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useFeaturedCarousel } from '@/hooks/use-featured-carousel';
@@ -58,6 +59,7 @@ function Discover() {
         {!carousel.reducedMotion && <Button variant="ghost" size="icon" className="carousel-arrow" aria-label={carousel.paused ? 'Resume slideshow' : 'Pause slideshow'} title={carousel.paused ? 'Resume slideshow' : 'Pause slideshow'} onClick={() => carousel.setPaused(!carousel.paused)}>{carousel.paused ? <Play /> : <Pause />}</Button>}
       </div>
     </section>
+    <PlatformStats name="Fresh Radio" stats={radioStats} />
     <LiveRadioShelf />
     <header className="home-intro"><div><p className="home-eyebrow"><AudioLines className="size-4" />The sound of Uganda</p><h2>Explore Fresh Radio</h2></div><Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }} className="home-catalog-link"><span>{data.totalTracks.toLocaleString()} songs<br />{data.totalArtists.toLocaleString()} artists</span><ArrowRight className="size-4" /></Link></header>
     <section className="home-quick-section" aria-label="Quick picks"><h2>Quick picks</h2><div className="home-quick-grid">{data.quick.map(track => <QuickPick key={`${track.artistId}-${track.id}`} track={track} queue={data.quick} />)}</div></section>

@@ -1143,3 +1143,13 @@ html[data-app="freshflix"] .app-bottom-nav { --app-tab-accent: var(--freshflix-b
 .movie-download-button { background:var(--movie-download); color:var(--movie-download-foreground); }
 .movie-download-button:hover { background:var(--movie-download-hover); }
 .movie-download-button:focus-visible { outline:2px solid var(--movie-download); outline-offset:3px; }
+
+/* Reference-inspired count cards retain their own high-contrast surface in both themes. */
+:root { --stats-surface:oklch(.255 .012 270); --stats-foreground:oklch(.985 0 0); --stats-label:oklch(.8 .006 270); --stats-accent:oklch(.8 .19 158); }
+.platform-stats { margin:28px auto 36px; padding-inline:20px; max-width:1060px; }
+.platform-stats-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:0; }
+.platform-stat { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; min-height:162px; padding:24px 12px 20px; border-radius:8px; border-bottom:6px solid var(--stats-accent); background:var(--stats-surface); color:var(--stats-foreground); }
+.platform-stat-icon { width:28px; height:28px; color:var(--stats-accent); margin-bottom:16px; }
+.platform-stat dt { order:2; color:var(--stats-label); font-size:12px; font-weight:600; text-align:center; line-height:1.4; }
+.platform-stat dd { margin:0 0 5px; font-size:36px; line-height:1.15; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
+@media(max-width:480px) { .platform-stats { padding-inline:12px; margin-block:22px 28px; } .platform-stats-grid { gap:8px; } .platform-stat { min-height:136px; padding:18px 5px 14px; border-bottom-width:5px; } .platform-stat dd { font-size:25px; } .platform-stat dt { font-size:10px; } .platform-stat-icon { width:24px; height:24px; margin-bottom:12px; } }
