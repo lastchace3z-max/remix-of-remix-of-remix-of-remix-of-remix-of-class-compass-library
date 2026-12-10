@@ -47,12 +47,14 @@ export function PlatformStats({ name, stats }: { name: string; stats: readonly P
     return () => { observer.disconnect(); cancelAnimationFrame(frame); motion.removeEventListener('change', stop); };
   }, []);
   return <section ref={ref} className="platform-stats" aria-label={`${name} in numbers`}>
-    <dl className="platform-stats-grid">
-      {stats.map(({ label, value, icon: Icon }) => <div className="platform-stat" key={label}>
-        <Icon className="platform-stat-icon" aria-hidden="true" />
-        <dt>{label}</dt>
-        <dd><span aria-hidden="true" data-testid={`counter-${label}`}>{Math.round(value * progress).toLocaleString('en-US')}</span><span className="sr-only">{value.toLocaleString('en-US')}</span></dd>
-      </div>)}
-    </dl>
+    <ul className="platform-stats-grid">
+      {stats.map(({ label, value, icon: Icon, link }) => <li key={label}>
+        <Link {...link} className="platform-stat" aria-label={`Browse ${label.toLowerCase()}`}>
+          <Icon className="platform-stat-icon" aria-hidden="true" />
+          <span className="platform-stat-value"><span aria-hidden="true" data-testid={`counter-${label}`}>{Math.round(value * progress).toLocaleString('en-US')}</span><span className="sr-only">{value.toLocaleString('en-US')}</span></span>
+          <span className="platform-stat-label">{label}</span>
+        </Link>
+      </li>)}
+    </ul>
   </section>;
 }
