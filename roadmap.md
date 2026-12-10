@@ -1,0 +1,32 @@
+# Repository import
+
+- [x] Import all repository routes, styles, bundled content, and existing external sources.
+- [x] Transfer all eight project-specific asset pointers and verify their bytes.
+- [x] Resolve preview catalog compatibility and confirm build OK.
+- [x] Run existing tests: 93 files passed, 549 tests passed, 4 skipped.
+- [x] Exercise desktop and phone entrance, class navigation, search, radio, TV guide, sitemap, and transferred images.
+- [ ] Verify TMDB metadata (awaits the original TMDB_API_KEY in Secrets).
+- [x] Confirm third-party audio/video playback: a movie played end to end (58 min), live TV "Watch live" started a stream, live stations now play, and song pages load.
+- [ ] Update canonical address and external callers (awaits publishing and the chosen final address).
+
+# Browsing experience
+
+- [x] Show loading feedback during infinite scrolling.
+- [x] Put Ugandan TV stations first, with translated movies below.
+- [x] Stabilize section themes and honour explicit toggles.
+- [x] Add a distinct movie download control for the selected release.
+- [x] Check desktop and phone browsing and focused tests.
+
+# Live radio stations (found while verifying playback)
+
+- [x] Tapping a live station (Galaxy FM, Baba FM, Radio Pacis, Crooze FM) opens "Music couldn't be loaded" instead of the station. All 236 station links on the radio home are affected.
+- [x] A missing catalog file must show the clean "Not in the collection" page, not a server error: the preview answers `accept: application/json` requests for absent files with 406, which `readCatalog` treats as a generic failure.
+- [x] Movies play end to end; live TV "Watch live" starts a stream; ordinary song pages return 200.
+
+# Low-data performance
+
+- [ ] Keep full international catalogs out of startup; retain directories, search and station links.
+- [ ] Defer Radio's lower shelves and artwork until needed.
+- [ ] Default live TV to low-data quality and smaller buffers; offer a quality choice.
+- [ ] Remove Radio's unnecessary icon-font requests while preserving Library icons.
+- [ ] Verify focused tests, phone browsing and playback.
