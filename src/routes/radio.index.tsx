@@ -1,5 +1,5 @@
 import { EqualizerBars } from '@/components/music/EqualizerBars';
-import { PlatformStats, radioStats } from '@/components/PlatformStats';
+import { PlatformStats, getRadioStats } from '@/components/PlatformStats';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useFeaturedCarousel } from '@/hooks/use-featured-carousel';

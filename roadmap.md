@@ -3,6 +3,9 @@
 - [x] Add reference-inspired counter cards below Radio and Fresh TV heroes.
 - [x] Verify animated totals, reduced motion, phone layout, and the full test suite (584 passed, 4 skipped).
 - [x] Confirm Fresh TV totals: owner chose actual catalog counts.
+- [ ] Replace all promotional Radio totals with catalog JSON totals.
+- [ ] Make every Radio and Fresh TV counter card open its matching collection.
+- [ ] Verify counter values, navigation, phone layout, and the full test suite.
 
 # Repository import
 
